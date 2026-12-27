@@ -72,6 +72,12 @@ with sync_playwright() as p:
         page.locator('#qilyCnPrimaryNavigation a[data-qily-nav-key="resources"][href="/resources/"]').click()
         page.wait_for_url(base+'/resources/')
         require(page.evaluate('location.hash === "" && window.scrollY <= 2'),f'width {width}: main Resources menu remains page-top entrance')
+    # Talent resume cards follow the adjacent industry resources on narrow screens.
+    for width,columns in ((320,1),(390,1),(560,1),(561,2),(768,2),(1000,2),(1363,4)):
+        page.set_viewport_size({'width':width,'height':936})
+        page.goto(base+'/resources/',wait_until='domcontentloaded')
+        grid=page.evaluate("""()=>{const a=document.querySelector('#industryCollaboration .qily-electrical-recommendations__grid'),b=document.querySelector('#qilyHumanResources .qily-hr-grid'),as=getComputedStyle(a),bs=getComputedStyle(b),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),c=[...b.children],last=c[c.length-1],pdf=b.querySelector('a.qily-hr-pdf'),pending=[...b.querySelectorAll('.qily-hr-placeholder-content span')];return {columns:bs.gridTemplateColumns.split(' ').length,sharedGrid:as.gridTemplateColumns===bs.gridTemplateColumns&&as.gap===bs.gap&&Math.abs(ar.x-br.x)<1&&Math.abs(ar.width-br.width)<1,sharedPlaceholderHeight:Math.abs(a.lastElementChild.getBoundingClientRect().height-last.getBoundingClientRect().height)<1,cards:c.length,overflow:c.some(e=>e.scrollWidth>e.clientWidth+2),pdfSolid:getComputedStyle(pdf).borderStyle==='solid'&&pdf.getAttribute('href').includes('.pdf'),pending:pending.length,pendingDashed:pending.every(e=>getComputedStyle(e).borderStyle==='dashed'&&!e.closest('a,button'))}}""")
+        require(grid['columns']==columns and grid['cards']==4 and not grid['overflow'] and grid['pdfSolid'] and grid['pending']==3 and grid['pendingDashed'] and (width>1000 or grid['sharedGrid'] and grid['sharedPlaceholderHeight']),f'width {width}: HR responsive columns, aligned narrow cards, unchanged PDF and dashed placeholders: {grid}')
     page.set_viewport_size({'width':1363,'height':936})
     page.goto(base+'/archive/profile/tools/',wait_until='domcontentloaded')
     toc=page.locator('.hero-inner>.toc>a');require(toc.count()==7,'seven method entries present')
