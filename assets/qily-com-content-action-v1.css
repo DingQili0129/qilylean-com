@@ -326,3 +326,15 @@
  html:has(link[rel="canonical"][href="https://qilylean.com/resources/"]) body main a.qily-cross-site-primary[href]{transform:none!important;translate:none!important;scale:none!important;rotate:none!important}
  html:has(link[rel="canonical"][href="https://qilylean.com/archive/improvements/visual/"]) body main .show:has(button:is(.m-play,.ch-play)){transform:none!important;translate:none!important;scale:none!important;rotate:none!important;animation:none!important;transition:none!important}
 }
+
+/* 20261227: Long image explanations are prose, not one-line navigation labels.
+   Correct the legacy dual-fix-20261219v39 forced nowrap at the shared authority
+   layer, without changing image dimensions, controls, or compact button labels. */
+@layer qilyComUniversalFeedback {
+  main figure figcaption,
+  main figure figcaption :is(span,strong,b,small,em,p):not(:is(button *,[role="button"] *)) {
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+  }
+}
