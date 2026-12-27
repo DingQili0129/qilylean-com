@@ -45,20 +45,34 @@ with sync_playwright() as p:
     hover_check(page,'#qily-project-stack .qily-home-project-visual>a:nth-child(1)','home image entry',caption=True)
     hover_check(page,'#qily-project-stack .qily-home-project-visual>a:nth-child(2)','home second image entry',caption=True)
     hover_check(page,'#qily-project-stack .qily-home-project-visual>a:nth-child(3)','home third image entry',caption=True)
-    # Owner portrait and resource pair: fixed layout and original destinations.
+    # Owner portrait and resource pair: fixed layout and approved destinations.
     def owner_layout():
         return page.evaluate("""()=>{const q=s=>document.querySelector(s),box=e=>e.getBoundingClientRect(),l=box(q('.qily-home-collaboration__left')),r=box(q('.qily-home-collaboration__roles')),i=box(q('.qily-home-collaboration__portrait')),g=box(q('#qily-secondary-assets')),a=[...q('#qily-secondary-assets').querySelectorAll('a')];return {count:document.querySelectorAll('#qily-secondary-assets').length,links:a.map(e=>e.getAttribute('href')),left:{x:l.x,w:l.width,b:l.bottom},right:{x:r.x,y:r.y,b:r.bottom},portrait:{x:i.x,w:i.width,b:i.bottom},group:{x:g.x,w:g.width,y:g.y,b:g.bottom},cards:a.map(e=>({x:box(e).x,w:box(e).width,y:box(e).y,b:box(e).bottom,overflow:e.scrollWidth>e.clientWidth+2}))}}""")
     v=owner_layout()
-    require(v['count']==1 and v['links']==['/archive/records/','/resources/'],'resource summaries moved once; both original destinations retained')
+    require(v['count']==1 and v['links']==['/archive/records/','/resources/#companyDirectory'],'resource summaries moved once; walking records and precise company directory destinations retained')
     require(abs(v['left']['b']-v['right']['b'])<=2 and abs(v['group']['b']-v['right']['b'])<=2,'desktop resource cards and adjacent roles share bottom axis')
     require(v['group']['y']>=v['portrait']['b'] and abs(v['group']['x']-v['portrait']['x'])<=2 and abs(v['group']['w']-v['portrait']['w'])<=2 and not any(c['overflow'] for c in v['cards']),'desktop resource cards under portrait and no label clipping')
     hover_check(page,'#qily-secondary-assets a[href="/archive/records/"]','walking records entry')
-    hover_check(page,'#qily-secondary-assets a[href="/resources/"]','industry directory entry')
+    hover_check(page,'#qily-secondary-assets a[href="/resources/#companyDirectory"]','industry directory entry')
     for width in (390,320):
         page.set_viewport_size({'width':width,'height':844})
         page.goto(base+'/',wait_until='domcontentloaded')
         v=owner_layout()
         require(v['group']['y']>=v['portrait']['b'] and v['right']['y']>=v['group']['b'] and not any(c['overflow'] for c in v['cards']),f'mobile {width}: portrait, resources and role cards stack without clipping')
+    # Preserve the distinct page-level menu and the owner-profile directory shortcut.
+    for width,height in ((1363,936),(390,844),(320,740)):
+        page.set_viewport_size({'width':width,'height':height})
+        page.goto(base+'/',wait_until='domcontentloaded')
+        page.locator('#qily-secondary-assets a[href="/resources/#companyDirectory"]').click()
+        page.wait_for_url(base+'/resources/#companyDirectory')
+        page.wait_for_function("document.querySelector('#companyGrid')?.children.length === 100")
+        page.wait_for_timeout(450)
+        actual=page.evaluate("""()=>{const toolbar=document.querySelector('#companyDirectory'),header=document.querySelector('header.site-header'),search=document.querySelector('#searchInput'),filters=document.querySelector('#filters'),grid=document.querySelector('#companyGrid');const t=toolbar.getBoundingClientRect(),h=header.getBoundingClientRect(),s=search.getBoundingClientRect(),f=filters.getBoundingClientRect();return {count:document.querySelectorAll('#companyDirectory').length,hash:location.hash,clearance:t.top-h.bottom,searchVisible:s.top>=h.bottom&&s.bottom<=innerHeight,filtersVisible:f.top>=h.bottom&&f.bottom<=innerHeight,firstVisible:grid.firstElementChild.getBoundingClientRect().top<innerHeight,cards:grid.children.length,overflow:document.documentElement.scrollWidth>innerWidth+2}}""")
+        require(actual['count']==1 and actual['hash']=='#companyDirectory' and -1<=actual['clearance']<=45 and actual['searchVisible'] and actual['filtersVisible'] and actual['firstVisible'] and actual['cards']==100 and not actual['overflow'],f'width {width}: shortcut reaches unobscured directory, search, filters and 100 companies: {actual}')
+        page.goto(base+'/',wait_until='domcontentloaded')
+        page.locator('#qilyCnPrimaryNavigation a[data-qily-nav-key="resources"][href="/resources/"]').click()
+        page.wait_for_url(base+'/resources/')
+        require(page.evaluate('location.hash === "" && window.scrollY <= 2'),f'width {width}: main Resources menu remains page-top entrance')
     page.set_viewport_size({'width':1363,'height':936})
     page.goto(base+'/archive/profile/tools/',wait_until='domcontentloaded')
     toc=page.locator('.hero-inner>.toc>a');require(toc.count()==7,'seven method entries present')
