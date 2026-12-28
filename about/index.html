@@ -374,32 +374,71 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
       <label for="qilyMailCategory">留言类型 <span aria-hidden="true">*</span><select id="qilyMailCategory" name="留言类型" required><option value="知识交流">知识交流</option><option value="内容勘误">内容勘误</option><option value="版权事务">版权事务</option><option value="意见与建议">意见与建议</option></select></label>
       <label for="qilyMailSubject">留言主题 <span aria-hidden="true">*</span><input id="qilyMailSubject" name="留言主题" type="text" required maxlength="60" placeholder="请简要概述主题"></label>
     </div>
-    <label for="qilyMailContact">联系方式 <span aria-hidden="true">*</span><input id="qilyMailContact" name="联系方式" type="text" required maxlength="120" placeholder="邮箱、手机号码或微信号，任选一种"></label>
+    <div class="qily-mail-grid">
+      <label for="qilyMailContactType">联系方式类型 <span aria-hidden="true">*</span><select id="qilyMailContactType" name="联系方式类型" required><option value="">请选择一种</option><option value="电话">手机／电话</option><option value="邮箱">邮箱</option><option value="微信">微信号</option></select></label>
+      <label for="qilyMailContact">联系方式 <span aria-hidden="true">*</span><input id="qilyMailContact" name="联系方式" type="text" required maxlength="254" placeholder="请先选择联系方式类型" aria-describedby="qilyMailContactHint"><span id="qilyMailContactHint" style="display:block;color:#0f4b5a;font-size:13px;line-height:1.5;margin-top:4px">任选一种可供回复的联系方式。</span></label>
+    </div>
     <label for="qilyMailBody">留言正文 <span aria-hidden="true">*</span><textarea id="qilyMailBody" name="留言正文" rows="5" required maxlength="500" placeholder="请填写您的留言或建议（500字以内）"></textarea></label>
     <div hidden aria-hidden="true" style="display:none!important"><label>请留空<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
     <input type="hidden" name="_subject" value="启力精益｜网站留言">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_url" value="https://qilylean.com/about/#qilyMailFeedback">
-    <div class="qily-mail-actions"><button id="qilyMailFeedbackSend" type="submit" class="qily-about-contact-btn qily-route-action" data-qily-interaction="route" aria-describedby="qilyMailNotice">提交留言 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="display:inline-block;width:14px;height:14px;vertical-align:-.05em;margin-left:3px;pointer-events:none"><path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="qily-mail-recipient">官网邮箱：admin@qilylean.com</span></div>
+    <div class="qily-mail-actions"><button id="qilyMailFeedbackSend" type="submit" disabled class="qily-about-contact-btn qily-route-action" data-qily-interaction="route" aria-describedby="qilyMailNotice">提交留言 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="display:inline-block;width:14px;height:14px;vertical-align:-.05em;margin-left:3px;pointer-events:none"><path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="qily-mail-recipient">官网邮箱：admin@qilylean.com</span></div>
     <p id="qilyMailFeedbackStatus" role="status" aria-live="polite" style="margin:0 0 10px;color:#0f4b5a;font-size:14px;line-height:1.5"></p>
     <p id="qilyMailNotice" class="qily-mail-notice">提交后，留言及您主动提供的一种联系方式将由 FormSubmit 邮件服务转交网站管理员，用于处理留言及必要回复，不会公开展示。服务商可能保留提交记录30天。本网站不另行保存表单内容；请勿填写敏感个人信息、企业机密或商业询价。您可通过官网邮箱提出个人信息查阅或删除请求。<a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">邮件服务隐私说明</a>。</p>
-    <noscript><p>未启用脚本时，提交后将打开邮件服务的验证及确认页面。</p></noscript>
+    <noscript><p>请启用脚本后提交留言及核查联系方式，或通过官网邮箱联系。</p></noscript>
   </form>
 </section>
 <script id="qily-mail-feedback-runtime-20261228">
 (function(){'use strict';
-  var f=document.getElementById('qilyMailFeedbackForm'),type=document.getElementById('qilyMailCategory'),subject=document.getElementById('qilyMailSubject'),contact=document.getElementById('qilyMailContact'),body=document.getElementById('qilyMailBody'),button=document.getElementById('qilyMailFeedbackSend'),status=document.getElementById('qilyMailFeedbackStatus');
-  if(!f||!type||!subject||!contact||!body||!button||!status)return;
+  var f=document.getElementById('qilyMailFeedbackForm'),type=document.getElementById('qilyMailCategory'),subject=document.getElementById('qilyMailSubject'),contact=document.getElementById('qilyMailContact'),method=document.getElementById('qilyMailContactType'),hint=document.getElementById('qilyMailContactHint'),body=document.getElementById('qilyMailBody'),button=document.getElementById('qilyMailFeedbackSend'),status=document.getElementById('qilyMailFeedbackStatus');
+  if(!f||!type||!subject||!contact||!method||!hint||!body||!button||!status)return;
   var alias='bbc405e4ababb26014449abf114f375f',endpoint='https://formsubmit.co/ajax/'+encodeURIComponent(alias),busy=false;
-  function validate(){[subject,contact,body].forEach(function(e){e.setCustomValidity(e.value.trim()?'':'请填写此必填项');});}
+  function phoneValue(value){
+    if(!/^\+?[0-9 ()-]+$/.test(value))return '';
+    var n=value.replace(/[ ()-]/g,'');
+    if(/^\+86/.test(n))n=''+n.slice(3);
+    if(/^1[3-9]\d{9}$/.test(n))return n;
+    if(/^0[1-9]\d{1,2}[2-9]\d{6,7}$/.test(n))return n;
+    if(/^\+86[1-9]/.test(value.replace(/[ ()-]/g,''))) {
+      var land='0'+n;if(/^0[1-9]\d{1,2}[2-9]\d{6,7}$/.test(land))return '+86'+n;
+      return '';
+    }
+    if(/^\+[1-9]\d{6,14}$/.test(n)&&!/^\+(\d)\1+$/.test(n))return n;
+    return '';
+  }
+  function emailValid(v){
+    if(v.length>254||/\s/.test(v))return false;
+    var a=v.split('@');if(a.length!==2||a[0].length>64||!a[0]||/^\.|\.$|\.\./.test(a[0]))return false;
+    return /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(a[0])&&/^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(a[1]);
+  }
+  function contactValue(kind,v){
+    v=v.trim();
+    if(kind==='电话')return phoneValue(v);
+    if(kind==='邮箱')return emailValid(v)?v:'';
+    if(kind==='微信')return /^[A-Za-z][A-Za-z0-9_-]{5,19}$/.test(v)?v:'';
+    return '';
+  }
+  function configure(){
+    var k=method.value;
+    contact.setAttribute('inputmode',k==='电话'?'tel':k==='邮箱'?'email':'text');
+    contact.placeholder=k==='电话'?'大陆手机号／座机，国际电话请带 + 区号':k==='邮箱'?'例如 name@example.com':k==='微信'?'6–20位，以英文字母开头':'请先选择联系方式类型';
+    hint.textContent=k==='电话'?'大陆手机号或座机；其他国家及地区请填写 + 国家/地区区号。':k==='邮箱'?'填写完整邮箱地址。':k==='微信'?'6–20位字母、数字、下划线或连字符，以字母开头。':'任选一种可供回复的联系方式。';
+  }
+  function validate(){
+    [subject,body].forEach(function(e){e.setCustomValidity(e.value.trim()?'':'请填写此必填项');});
+    var k=method.value,v=contact.value.trim();
+    method.setCustomValidity(k?'':'请选择联系方式类型');
+    contact.setCustomValidity(!v?'请填写此必填项':!k?'请先选择联系方式类型':contactValue(k,v)?'':k==='电话'?'电话号码格式不正确，请按提示填写':k==='邮箱'?'邮箱地址格式不正确': '微信号格式不正确，请按提示填写');
+  }
   function say(message){status.textContent=message;}
-  f.addEventListener('input',validate);f.addEventListener('change',validate);
+  f.addEventListener('input',validate);f.addEventListener('change',function(){configure();validate();});
   f.addEventListener('submit',async function(e){
     e.preventDefault();validate();
     if(busy||!f.reportValidity())return;
     if(!/^[A-Za-z0-9_-]{16,128}$/.test(alias)){say('留言通道暂未启用，请通过官网邮箱联系。');return;}
     if(f.elements._honey.value)return;
-    var data={'留言类型':type.value,'留言主题':subject.value.trim(),'联系方式':contact.value.trim(),'留言正文':body.value.trim(),'来源网页':'https://qilylean.com/about/#qilyMailFeedback','_subject':'启力精益｜网站留言','_template':'table','_honey':''};
+    var data={'留言类型':type.value,'留言主题':subject.value.trim(),'联系方式类型':method.value,'联系方式':contactValue(method.value,contact.value),'留言正文':body.value.trim(),'来源网页':'https://qilylean.com/about/#qilyMailFeedback','_subject':'启力精益｜网站留言','_template':'table','_honey':''};
     busy=true;button.disabled=true;say('正在提交，请稍候……');
     var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},18000);
     try{
@@ -409,10 +448,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
       if(!response.ok||!j||!(j.success===true||j.success==='true')||/activat|confirm your email|not verified|captcha|spam|error/i.test(message)){
         say('留言服务未确认接收，请保留内容，稍后重试或通过官网邮箱联系。');return;
       }
-      f.reset();validate();say('留言已由邮件服务接收，感谢您的意见与建议。请勿重复提交。');
+      f.reset();configure();validate();say('留言已由邮件服务接收，感谢您的意见与建议。请勿重复提交。');
     }catch(e){say('未收到留言服务回执，内容已保留；请稍后确认，避免重复提交。');}
     finally{clearTimeout(timer);busy=false;button.disabled=false;}
-  });validate();
+  });configure();validate();button.disabled=false;
 })();
 </script>
 <!-- QILY-MAIL-FEEDBACK:END --></div><section class="qily-about-addresses" aria-label="双站统一联系地址与地图导航"><h3>联系地址与地图导航</h3><p class="qily-about-address-help">以下点位与中国站保持一致，点击地图平台可在新页面导航，不在本站内嵌地图。</p><div class="qily-about-address-grid">
