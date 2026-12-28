@@ -376,7 +376,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     </div>
     <div class="qily-mail-grid">
       <label for="qilyMailContactType">联系方式类型 <span aria-hidden="true">*</span><select id="qilyMailContactType" name="联系方式类型" required><option value="">请选择一种</option><option value="电话">手机／电话</option><option value="邮箱">邮箱</option><option value="微信">微信号</option></select></label>
-      <label for="qilyMailContact">联系方式 <span aria-hidden="true">*</span><input id="qilyMailContact" name="联系方式" type="text" required maxlength="254" placeholder="请先选择联系方式类型" aria-describedby="qilyMailContactHint"><span id="qilyMailContactHint" style="display:block;color:#0f4b5a;font-size:13px;line-height:1.5;margin-top:4px">任选一种可供回复的联系方式。</span></label>
+      <label for="qilyMailContact">联系方式 <span aria-hidden="true">*</span><input id="qilyMailContact" name="联系方式" type="text" required maxlength="254" placeholder="请先选择联系方式类型" aria-describedby="qilyMailContactHint"><span id="qilyMailContactHint" style="display:block;color:#0f4b5a;font-size:13px;line-height:1.5;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere">任选一种可供回复的联系方式。</span></label>
     </div>
     <label for="qilyMailBody">留言正文 <span aria-hidden="true">*</span><textarea id="qilyMailBody" name="留言正文" rows="5" required maxlength="500" placeholder="请填写您的留言或建议（500字以内）"></textarea></label>
     <div hidden aria-hidden="true" style="display:none!important"><label>请留空<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -422,8 +422,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   function configure(){
     var k=method.value;
     contact.setAttribute('inputmode',k==='电话'?'tel':k==='邮箱'?'email':'text');
-    contact.placeholder=k==='电话'?'大陆手机号／座机，国际电话请带 + 区号':k==='邮箱'?'例如 name@example.com':k==='微信'?'6–20位，以英文字母开头':'请先选择联系方式类型';
-    hint.textContent=k==='电话'?'大陆手机号或座机；其他国家及地区请填写 + 国家/地区区号。':k==='邮箱'?'填写完整邮箱地址。':k==='微信'?'6–20位字母、数字、下划线或连字符，以字母开头。':'任选一种可供回复的联系方式。';
+    contact.placeholder=k==='电话'?'例如 +852 XXXXXXXX':k==='邮箱'?'例如 name@example.com':k==='微信'?'6–20位，以英文字母开头':'请先选择联系方式类型';
+    hint.textContent=k==='电话'?'大陆手机：+86 手机号码（11位）；\n香港手机：+852 手机号码（8位）；\n其他国家／地区：+国家／地区代码 电话号码。\n大陆座机：+86 区号（去掉开头0） 电话号码。号码可连写，也可加空格。':k==='邮箱'?'填写完整邮箱地址。':k==='微信'?'6–20位字母、数字、下划线或连字符，以字母开头。':'任选一种可供回复的联系方式。';
   }
   function validate(){
     [subject,body].forEach(function(e){e.setCustomValidity(e.value.trim()?'':'请填写此必填项');});
