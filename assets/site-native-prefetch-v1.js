@@ -289,59 +289,36 @@
     }catch(e){return false;}
     return true;
   }
-  function attach(a,host,kind){
-    if(!host||host.querySelector('svg'))return false;
-    host.appendChild(glyph());a.setAttribute(markAttr,kind);return true;
-  }
+  // QilyLean VI: a whole card, process step, date filter or directional
+  // pagination already communicates its interaction. Do not add a box-arrow.
+  // Only an audited independent textual route merits the common SVG.
   function change(a){
     if(!allRoutes.has(a.getAttribute('href'))||a.hasAttribute(markAttr)||a.querySelector('svg')||!actualRoute(a))return;
-    var text=normalized(a.textContent),nodes=texts(a);
+    var text=normalized(a.textContent),nodes=texts(a),parent=a.parentElement;
     if(!text||!nodes.length||/^(下载|保存|复制|播放|暂停|展开|收起|回到顶部|返回顶部)/.test(text))return;
+    if(parent&&parent.classList.contains('brief-adjacent'))return;
     var last=nodes[nodes.length-1],first=nodes[0],isLegacy=Array.from(a.classList).some(function(c){return legacyClasses.has(c);});
     if(isLegacy&&allowed(a,'terminal')&&terminal.test(text)&&labels.terminal.has(normalized(last.nodeValue))){
-      // Only the final audited label's glyph; never touch inline arrow/data text.
-      var value=last.nodeValue.replace(terminal,'').replace(/\s+$/,'');
+      if(a.matches('.card,.cluster-card,.catalog-card,.module-card,.qily-value-card-link,.qily-project-evidence-grade'))return;
+      var plain=parent&&parent.matches('.module-subnav,.module-actions,.qily-section-actions')&&
+        ['中国站实践档案 ↗','中国站｜精益制造经验分享 ↗','中国站入口 ↗','中国站｜精益制造经验分享 →'].indexOf(text)!==-1;
       if(!terminal.test(last.nodeValue))return;
-      last.nodeValue=value;
+      last.nodeValue=last.nodeValue.replace(terminal,'').replace(/\s+$/,'');
+      if(plain){a.setAttribute(markAttr,'plain-terminal');return;}
       last.parentNode.insertBefore(glyph(),last.nextSibling);
       a.setAttribute(markAttr,'terminal');return;
     }
     if(isLegacy&&allowed(a,'leading')&&leading.test(text)&&labels.leading.has(normalized(first.nodeValue))){
+      if(parent&&parent.classList.contains('module-subnav'))return;
       first.nodeValue=first.nodeValue.replace(leading,'');
       last.parentNode.insertBefore(glyph(),last.nextSibling);
       a.setAttribute(markAttr,'leading');return;
     }
-    if(a.classList.contains('career-year-link')&&allowed(a,'year')){
-      // This audited year-route family historically used an ::after text arrow.
-      if(attach(a,a,'year'))a.setAttribute('data-qily-com-year-glyph','true');
-      return;
-    }
-    var p=a.parentElement;
-    if(p&&p.classList.contains('brief-related-grid')&&allowed(a,'related')&&a.children.length===2&&a.firstElementChild.tagName==='STRONG'&&a.lastElementChild.tagName==='SPAN'){
-      attach(a,a.firstElementChild,'related');return;
-    }
-    if(a.classList.contains('article-link')&&allowed(a,'card:article-link')){
-      attach(a,a.querySelector(':scope>h3'),'article-card');return;
-    }
-    if(a.classList.contains('cn-public-brief-card')&&allowed(a,'card:cn-public-brief-card')&&a.hasAttribute('data-brief-date')){
-      attach(a,a.querySelector(':scope>h2'),'brief-card');return;
-    }
-    if(a.classList.contains('qily-home-card-link')&&allowed(a,'card:qily-home-card-link')){
-      attach(a,a.querySelector('.qily-home-card__body>h3'),'home-card');return;
-    }
-    if(a.classList.contains('qily-system-axis__step')&&allowed(a,'card:qily-system-axis__step')){
-      // The existing ::after chevrons indicate PROCESS DIRECTION. Leave them intact.
-      // Mark the clickable card separately, within its wrapping description.
-      attach(a,a.querySelector(':scope>span'),'system-axis-card');
-    }
+    // Formerly generic card and year-filter augmentation intentionally removed.
+    // Original CSS process chevrons, paging direction, and authored CTA arrows are unchanged.
   }
   function run(){
     if(!d.querySelector('main'))return;
-    if(!d.getElementById('qily-com-route-glyph-css-v1')){
-      var style=d.createElement('style');style.id='qily-com-route-glyph-css-v1';
-      style.textContent='html:root body main a[data-qily-com-year-glyph="true"]::after{content:none!important;display:none!important}';
-      d.head.appendChild(style);
-    }
     // Only href-bearing main content controls; never scan or rewrite page text.
     Array.from(d.querySelectorAll('main a[href]')).forEach(change);
   }
