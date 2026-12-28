@@ -26,13 +26,26 @@ def gate(root):
   loc=[e.text.strip() for e in ET.fromstring(read('sitemap.xml')).iter() if e.tag.rsplit('}',1)[-1]=='loc' and e.text]
  except (ET.ParseError,AttributeError):loc=[]
  urls=set(loc)
- require(len(loc)==len(urls) and len(urls)>=base['minimum_routes'],f'unique sitemap routes {len(urls)} >= {base["minimum_routes"]}')
+ # The historic availability baseline includes the Google verification file
+ # and an alternate personal-page canonical. They remain online but should
+ # not be submitted as standalone search documents.
+ non_index_routes={'https://qilylean.com/about/on-the-journey/personal/','https://qilylean.com/googleb7a991efbed3aa8a.html'}
+ require(not (urls & non_index_routes),'non-index sitemap exclusions are absent')
+ require(len(loc)==len(urls) and len(urls|non_index_routes)>=base['minimum_routes'],f'unique sitemap plus retained non-index routes {len(urls|non_index_routes)} >= {base["minimum_routes"]}')
  require(all(urlsplit(u).scheme=='https' and urlsplit(u).hostname=='qilylean.com' for u in urls),'all sitemap routes stay on international domain')
- missing=sorted(set(base['approved_routes'])-urls);require(not missing,f'no accepted routes lost ({len(missing)} absent; {missing[:3]})')
+ missing=sorted(set(base['approved_routes'])-(urls|non_index_routes));require(not missing,f'no accepted routes lost ({len(missing)} absent; {missing[:3]})')
  def relpath(u):
   s=unquote(urlsplit(u).path).lstrip('/');return s+'index.html' if not s or s.endswith('/') else s
- missing_files=[relpath(u) for u in urls if not (root/relpath(u)).is_file()]
- require(not missing_files,f'sitemap destination files present ({len(missing_files)} missing; {missing_files[:3]})')
+ missing_files=[relpath(u) for u in urls|non_index_routes if not (root/relpath(u)).is_file()]
+ require(not missing_files,f'sitemap and retained non-index destination files present ({len(missing_files)} missing; {missing_files[:3]})')
+ wrong_canonical=[]
+ for u in sorted(urls):
+  head=read(relpath(u)).split('</head>',1)[0]
+  canon=re.findall(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']',head,re.I)
+  if canon!=[u]:wrong_canonical.append(u)
+ require(not wrong_canonical,f'all sitemap pages self-canonical ({len(wrong_canonical)} mismatches; {wrong_canonical[:3]})')
+ require('<link rel="canonical" href="https://qilylean.com/about/on-the-journey/">' in read('about/on-the-journey/personal/index.html'),'personal alternate preserves canonical to international journey page')
+ require('google-site-verification:' in read('googleb7a991efbed3aa8a.html'),'Google verification file retained')
  html_count=sum(1 for p in root.rglob('*.html') if not any(x.startswith('.') for x in p.relative_to(root).parts))
  require(html_count>=base['minimum_html_files'],f'HTML files {html_count} >= {base["minimum_html_files"]}')
  briefs={u for u in urls if re.search(r'/briefs/archive/\d{4}-\d{2}-\d{2}/$',u)}

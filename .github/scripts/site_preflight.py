@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[2]
 PAGES_DOMAIN = "qilylean.com"
 CN_CANONICAL = "https://qilylean.cn/"
 COM_CANONICAL = "https://qilylean.com/"
-GLOBAL_KNOWLEDGE = "https://qilylean.com/global-knowledge/"
 EXPECTED_SITEMAP = f"https://{PAGES_DOMAIN}/sitemap.xml"
 
 ERRORS: list[str] = []
@@ -112,9 +111,10 @@ if index_path.is_file():
         expected_alternates = {
             "zh-CN": CN_CANONICAL,
             "zh": COM_CANONICAL,
-            "en": GLOBAL_KNOWLEDGE,
-            "x-default": GLOBAL_KNOWLEDGE,
+            "x-default": COM_CANONICAL,
         }
+        if set(parser.alternates) != set(expected_alternates):
+            fail(f"Homepage hreflang set must match actual Chinese-language regional variants; found {parser.alternates!r}")
         for language, expected_url in expected_alternates.items():
             actual = parser.alternates.get(language, [])
             if actual != [expected_url]:
