@@ -369,19 +369,51 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   <div class="qily-mail-kicker">MESSAGE &amp; FEEDBACK｜邮件留言</div>
   <h3 id="qilyMailFeedbackTitle">知识交流与意见建议</h3>
   <p class="qily-mail-intro">欢迎就公开知识、内容勘误、版权事务或网站建设提出意见与建议。</p>
-  <form id="qilyMailFeedbackForm" action="mailto:admin@qilylean.com" method="post" enctype="text/plain" autocomplete="off">
+  <form id="qilyMailFeedbackForm" action="https://formsubmit.co/bbc405e4ababb26014449abf114f375f" method="post" autocomplete="off">
     <div class="qily-mail-grid">
       <label for="qilyMailCategory">留言类型 <span aria-hidden="true">*</span><select id="qilyMailCategory" name="留言类型" required><option value="知识交流">知识交流</option><option value="内容勘误">内容勘误</option><option value="版权事务">版权事务</option><option value="意见与建议">意见与建议</option></select></label>
       <label for="qilyMailSubject">留言主题 <span aria-hidden="true">*</span><input id="qilyMailSubject" name="留言主题" type="text" required maxlength="60" placeholder="请简要概述主题"></label>
     </div>
+    <label for="qilyMailContact">联系方式 <span aria-hidden="true">*</span><input id="qilyMailContact" name="联系方式" type="text" required maxlength="120" placeholder="邮箱、手机号码或微信号，任选一种"></label>
     <label for="qilyMailBody">留言正文 <span aria-hidden="true">*</span><textarea id="qilyMailBody" name="留言正文" rows="5" required maxlength="500" placeholder="请填写您的留言或建议（500字以内）"></textarea></label>
-    <div class="qily-mail-actions"><a id="qilyMailFeedbackSend" class="qily-about-contact-btn qily-route-action" href="mailto:admin@qilylean.com" data-qily-interaction="route" aria-describedby="qilyMailNotice">打开邮件草稿 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="display:inline-block;width:14px;height:14px;vertical-align:-.05em;margin-left:3px;pointer-events:none"><path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="qily-mail-recipient">收件邮箱：admin@qilylean.com</span></div>
-    <p id="qilyMailNotice" class="qily-mail-notice">点击将打开您的邮件应用，邮件由您确认发送；本网站不采集或存储表单内容。收到的邮件仅用于处理留言及必要回复，请勿发送敏感个人信息、企业机密或商业询价。您可通过同一邮箱提出个人信息查询或删除请求。</p>
-    <noscript><p>若未启用脚本，请直接使用上方官网邮箱发送留言。</p></noscript>
+    <div hidden aria-hidden="true" style="display:none!important"><label>请留空<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="_subject" value="启力精益｜网站留言">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_url" value="https://qilylean.com/about/#qilyMailFeedback">
+    <div class="qily-mail-actions"><button id="qilyMailFeedbackSend" type="submit" class="qily-about-contact-btn qily-route-action" data-qily-interaction="route" aria-describedby="qilyMailNotice">提交留言 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="display:inline-block;width:14px;height:14px;vertical-align:-.05em;margin-left:3px;pointer-events:none"><path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="qily-mail-recipient">官网邮箱：admin@qilylean.com</span></div>
+    <p id="qilyMailFeedbackStatus" role="status" aria-live="polite" style="margin:0 0 10px;color:#0f4b5a;font-size:14px;line-height:1.5"></p>
+    <p id="qilyMailNotice" class="qily-mail-notice">提交后，留言及您主动提供的一种联系方式将由 FormSubmit 邮件服务转交网站管理员，用于处理留言及必要回复，不会公开展示。服务商可能保留提交记录30天。本网站不另行保存表单内容；请勿填写敏感个人信息、企业机密或商业询价。您可通过官网邮箱提出个人信息查阅或删除请求。<a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">邮件服务隐私说明</a>。</p>
+    <noscript><p>未启用脚本时，提交后将打开邮件服务的验证及确认页面。</p></noscript>
   </form>
 </section>
-<script id="qily-mail-feedback-runtime-20261226">
-(function(){'use strict';var f=document.getElementById('qilyMailFeedbackForm'),type=document.getElementById('qilyMailCategory'),subject=document.getElementById('qilyMailSubject'),body=document.getElementById('qilyMailBody'),link=document.getElementById('qilyMailFeedbackSend');if(!f||!type||!subject||!body||!link)return;function update(){var s=subject.value.trim(),b=body.value.trim();subject.setCustomValidity(s?'':'请填写留言主题');body.setCustomValidity(b?'':'请填写留言正文');var title='启力精益｜'+type.value+'｜'+s;var content='留言类型：'+type.value+'\r\n留言主题：'+s+'\r\n\r\n留言正文：\r\n'+b;link.href='mailto:admin@qilylean.com?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(content);}f.addEventListener('input',update);f.addEventListener('change',update);link.addEventListener('click',function(e){update();if(!f.reportValidity())e.preventDefault();});f.addEventListener('submit',function(e){e.preventDefault();update();if(f.reportValidity())window.location.href=link.href;});update();})();
+<script id="qily-mail-feedback-runtime-20261228">
+(function(){'use strict';
+  var f=document.getElementById('qilyMailFeedbackForm'),type=document.getElementById('qilyMailCategory'),subject=document.getElementById('qilyMailSubject'),contact=document.getElementById('qilyMailContact'),body=document.getElementById('qilyMailBody'),button=document.getElementById('qilyMailFeedbackSend'),status=document.getElementById('qilyMailFeedbackStatus');
+  if(!f||!type||!subject||!contact||!body||!button||!status)return;
+  var alias='bbc405e4ababb26014449abf114f375f',endpoint='https://formsubmit.co/ajax/'+encodeURIComponent(alias),busy=false;
+  function validate(){[subject,contact,body].forEach(function(e){e.setCustomValidity(e.value.trim()?'':'请填写此必填项');});}
+  function say(message){status.textContent=message;}
+  f.addEventListener('input',validate);f.addEventListener('change',validate);
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();validate();
+    if(busy||!f.reportValidity())return;
+    if(!/^[A-Za-z0-9_-]{16,128}$/.test(alias)){say('留言通道暂未启用，请通过官网邮箱联系。');return;}
+    if(f.elements._honey.value)return;
+    var data={'留言类型':type.value,'留言主题':subject.value.trim(),'联系方式':contact.value.trim(),'留言正文':body.value.trim(),'来源网页':'https://qilylean.com/about/#qilyMailFeedback','_subject':'启力精益｜网站留言','_template':'table','_honey':''};
+    busy=true;button.disabled=true;say('正在提交，请稍候……');
+    var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},18000);
+    try{
+      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+      var j=await response.json().catch(function(){return null});
+      var message=String(j&&j.message||'');
+      if(!response.ok||!j||!(j.success===true||j.success==='true')||/activat|confirm your email|not verified|captcha|spam|error/i.test(message)){
+        say('留言服务未确认接收，请保留内容，稍后重试或通过官网邮箱联系。');return;
+      }
+      f.reset();validate();say('留言已由邮件服务接收，感谢您的意见与建议。请勿重复提交。');
+    }catch(e){say('未收到留言服务回执，内容已保留；请稍后确认，避免重复提交。');}
+    finally{clearTimeout(timer);busy=false;button.disabled=false;}
+  });validate();
+})();
 </script>
 <!-- QILY-MAIL-FEEDBACK:END --></div><section class="qily-about-addresses" aria-label="双站统一联系地址与地图导航"><h3>联系地址与地图导航</h3><p class="qily-about-address-help">以下点位与中国站保持一致，点击地图平台可在新页面导航，不在本站内嵌地图。</p><div class="qily-about-address-grid">
           <article class="qily-about-address-card" data-qily-map-address="苏吕党主题公园">
