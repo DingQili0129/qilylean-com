@@ -256,6 +256,8 @@
     [['width','14'],['height','14'],['viewBox','0 0 24 24'],['fill','none'],['aria-hidden','true'],['focusable','false'],['class','qily-com-route-glyph-v1']].forEach(function(x){svg.setAttribute(x[0],x[1]);});
     svg.setAttribute('style','display:inline-block!important;width:14px!important;height:14px!important;max-width:14px!important;flex:0 0 14px!important;vertical-align:-.05em!important;margin-inline-start:3px!important;pointer-events:none!important;color:inherit!important;fill:none!important;');
     [['d','M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5'],['stroke','currentColor'],['stroke-width','2'],['stroke-linecap','round'],['stroke-linejoin','round']].forEach(function(x){path.setAttribute(x[0],x[1]);});
+    // Existing resource modules reset all CSS properties with !important. Keep this exact approved SVG path visible.
+    path.setAttribute('style','d:path("'+path.getAttribute('d')+'")!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;fill:none!important;display:block!important;visibility:visible!important;opacity:1!important;');
     svg.appendChild(path);return svg;
   }
   function texts(a){
