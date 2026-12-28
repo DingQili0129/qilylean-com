@@ -768,7 +768,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
         </div>
         <div class="qily-section-actions" style="display:grid!important;grid-template-columns:repeat(var(--qily-knowledge-cols,4),minmax(0,1fr))!important;gap:var(--qily-knowledge-gap,12px)!important;align-items:stretch!important;"><a class="primary qily-route-action" href="/knowledge/" data-qily-interaction="route">进入知识资产</a><a href="/briefs/archive/2026-12-25/" data-qily-interaction="route" class="qily-route-action">查看最新精选</a><a href="/archive/knowledge/terminology/" data-qily-interaction="route" class="qily-route-action">进入术语词典</a><a href="https://qilylean.cn/" rel="noopener" data-qily-interaction="route" class="qily-route-action" aria-label="中国站｜精益制造经验分享" title="中国站｜精益制造经验分享">中国站入口 ↗</a></div>
       </div>
-    </section><section class="qily-home-extended" id="qily-home-extended"><details><summary>延伸专业内容｜数智化、证据与知识资产</summary><div class="qily-home-extended__content"><section class="qily-ia-section qily-ia-alt" id="qily-home-proof" data-qily-static-source="home-proof-v4">
+    </section><section class="qily-home-extended" id="qily-home-extended"><details><summary>延伸专业内容｜数智化、证据与知识资产<span class="qily-home-extended-state" aria-hidden="true"></span></summary><div class="qily-home-extended__content"><section class="qily-ia-section qily-ia-alt" id="qily-home-proof" data-qily-static-source="home-proof-v4">
   <div class="qily-ia-inner">
     <div class="qily-ia-heading"><span class="qily-ia-kicker">WHY QILYLEAN｜证据与核验边界</span><h2>先看项目逻辑，再看专业深度</h2><p>不以资质徽章堆砌信任，而以真实项目、脱敏佐证、交付资产、阶段节点及验收规则建立可核验的信誉基础。</p></div>
     <div class="qily-ia-delivery-summary" style="display:grid!important;width:100%!important;max-width:100%!important;gap:14px!important;">
@@ -992,5 +992,20 @@ main img{cursor:zoom-in}
     border-color:#caa15f!important;background:#fff8e7!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;
   }
 }
+</style>
+<style id="qily-home-extended-disclosure-symbol-20261228">
+/* Same solid triangle glyph, 13px/900 weight as the lecture mini-player. */
+#qily-home-extended>details>summary::after{content:none!important;display:none!important}
+#qily-home-extended>details>summary>.qily-home-extended-state{
+  display:inline-flex!important;align-items:center!important;gap:4px!important;flex:none!important;
+  white-space:nowrap!important;font-size:16px!important;line-height:1.45!important;
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;
+}
+#qily-home-extended>details>summary>.qily-home-extended-state::before{
+  content:"▾";font-size:13px!important;font-weight:900!important;line-height:1!important;
+}
+#qily-home-extended>details>summary>.qily-home-extended-state::after{content:"展开"}
+#qily-home-extended>details[open]>summary>.qily-home-extended-state::before{content:"▴"}
+#qily-home-extended>details[open]>summary>.qily-home-extended-state::after{content:"收起"}
 </style>
 </body></html>
