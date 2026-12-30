@@ -143,14 +143,17 @@ with sync_playwright() as p:
         print('brief 2026-12-30 visual metrics:',result,flush=True)
         require(result['sheets']==16 and result['logos']==16 and result['logosDecoded']==16 and result['imgs']==19 and result['decoded']==19 and result['sample'] and result['planning'] and not result['review'],f'new briefing {width}px: 16 sections, all images decoded, evidence and forecast remain distinct')
         require(result['scroll']<=width+2 and result['inside'] and not result['overflow'],f'new briefing {width}px: no page or sheet horizontal overflow')
-        for filename in ['offset-finished.png','overlap-outside-v7.png']:
+        for filename in ['offset-finished.png','overlap-outside-v8.svg']:
             im=page.locator('#s3 .qlb-defect .qlb-drawing img[src="media/'+filename+'"]')
             require(im.count()==1 and im.evaluate('(i)=>i.complete&&i.naturalWidth>0&&i.getAttribute("data-full")===i.getAttribute("src")&&i.getAttribute("width")==="1448"&&i.getAttribute("height")==="1086"'),f'approved finished-carton illustration {filename} {width}px decoded; original retained')
         process=page.evaluate("""()=>[...document.querySelectorAll('#s3 .qlb-process-grid')].map(g=>[...g.querySelectorAll('.qlb-card')].map(c=>({src:c.querySelector('img').getAttribute('src'),label:c.querySelector('.qlb-label').innerText,y:c.querySelector('.qlb-drawing').getBoundingClientRect().top,note:c.querySelector('.qlb-note').getBoundingClientRect().top})))""")
-        require([len(g) for g in process]==[3,2] and [e['src'] for g in process for e in g]==['media/before-track-v7.png','media/tape-thumb.png','media/offset-finished.png','media/overlap-outside-v7.png','media/flip-outside-v7.png'],'V7 five diagrams in approved process order')
-        require('箱内俯视' in process[0][0]['label'] and '箱内俯视' in process[0][2]['label'] and all('箱外仰视' in e['label'] for e in process[1]),'V7 correct inside/outside viewpoints')
+        require([len(g) for g in process]==[3,2] and [e['src'] for g in process for e in g]==['media/before-track-v8.svg','media/tape-thumb.png','media/offset-finished.png','media/overlap-outside-v8.svg','media/flip-outside-v8.svg'],'V8 five diagrams in approved process order')
+        require('箱内俯视' in process[0][0]['label'] and '箱内俯视' in process[0][2]['label'] and all('箱外仰视' in e['label'] for e in process[1]),'V8 correct inside/outside viewpoints')
+        direction=page.locator('#s3 .qlb-logistics-direction')
+        require(direction.count()==5 and direction.evaluate_all("(es)=>es.every(e=>e.innerText.includes('工艺物流方向')&&parseFloat(getComputedStyle(e).fontSize)>=16&&e.scrollWidth<=e.clientWidth+1)"),f'V8 all five diagrams have readable logistics direction {width}px')
+        require('A盖局部覆盖B盖' in page.locator('#s3 .qlb-process-grid2 .qlb-card').first.inner_text(),'V8 A outside overlaps B inside')
         if width==1363:
-            require(all(max(e['y'] for e in g)-min(e['y'] for e in g)<1 and max(e['note'] for e in g)-min(e['note'] for e in g)<1 for g in process),'V7 process image and note axes aligned')
+            require(all(max(e['y'] for e in g)-min(e['y'] for e in g)<1 and max(e['note'] for e in g)-min(e['note'] for e in g)<1 for g in process),'V8 process image and note axes aligned')
         evidence=page.evaluate("""()=>{const cs=[...document.querySelectorAll('#s5 .qlb-evidence-grid .qlb-card')];return cs.map(c=>{const h=c.querySelector('h3'),v=[...h.querySelectorAll('span')],i=c.querySelector('img');return{size:h.getBoundingClientRect().height,y:i.getBoundingClientRect().top,spans:v.length,fit:v.every(s=>s.scrollWidth<=s.clientWidth+2),decoded:i.complete&&i.naturalWidth>0,orig:i.getAttribute('data-full')===i.getAttribute('src')}})}""")
         require(len(evidence)==3 and all(e['spans']==2 and e['fit'] and e['decoded'] and e['orig'] for e in evidence),f'C/D/E evidence headings and responsive images {width}px')
         if width==1363:
