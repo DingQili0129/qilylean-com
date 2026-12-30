@@ -80,3 +80,9 @@
  #qily-brief-20261230 #s3 .qlb-process-grid .qlb-label{min-height:1.4em}
  #qily-brief-20261230 #s3 .qlb-process-grid .qlb-process-desc{min-height:1.55em}
 }
+
+/* 1231 V8: process direction label readable independently of drawing scale. */
+#qily-brief-20261230 #s3 .qlb-process-grid .qlb-drawing{flex-direction:column}
+#qily-brief-20261230 #s3 .qlb-logistics-direction{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;font-size:18px;font-weight:700;color:#0c4652;line-height:1.35;white-space:nowrap;padding:4px 0 0}
+#qily-brief-20261230 #s3 .qlb-logistics-arrow{font-size:28px;font-weight:800;line-height:1;color:#c82f2f}
+@media(max-width:360px){#qily-brief-20261230 #s3 .qlb-logistics-direction{font-size:16px}}
