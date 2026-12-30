@@ -145,7 +145,22 @@ with sync_playwright() as p:
         require(result['scroll']<=width+2 and result['inside'] and not result['overflow'],f'new briefing {width}px: no page or sheet horizontal overflow')
         for filename in ['offset-finished.png','overlap-finished.png']:
             im=page.locator('#s3 .qlb-defect .qlb-drawing img[src="media/'+filename+'"]')
-            require(im.count()==1 and im.evaluate('(i)=>i.complete&&i.naturalWidth===1448&&i.naturalHeight===1086'),f'approved finished-carton illustration {filename} {width}px decoded')
+            require(im.count()==1 and im.evaluate('(i)=>i.complete&&i.naturalWidth>0&&i.getAttribute("data-full")===i.getAttribute("src")&&i.getAttribute("width")==="1448"&&i.getAttribute("height")==="1086"'),f'approved finished-carton illustration {filename} {width}px decoded; original retained')
+        evidence=page.evaluate("""()=>{const cs=[...document.querySelectorAll('#s5 .qlb-evidence-grid .qlb-card')];return cs.map(c=>{const h=c.querySelector('h3'),v=[...h.querySelectorAll('span')],i=c.querySelector('img');return{size:h.getBoundingClientRect().height,y:i.getBoundingClientRect().top,spans:v.length,fit:v.every(s=>s.scrollWidth<=s.clientWidth+2),decoded:i.complete&&i.naturalWidth>0,orig:i.getAttribute('data-full')===i.getAttribute('src')}})}""")
+        require(len(evidence)==3 and all(e['spans']==2 and e['fit'] and e['decoded'] and e['orig'] for e in evidence),f'C/D/E evidence headings and responsive images {width}px')
+        if width==1363:
+            require(max(e['size'] for e in evidence)-min(e['size'] for e in evidence)<1 and max(e['y'] for e in evidence)-min(e['y'] for e in evidence)<1,'desktop C/D/E image top axes match')
+        if width<=720:
+            mobile_vi=page.evaluate("""()=>{const a=document.querySelector('#qily-brief-20261230'),tags=[...a.querySelectorAll('.qlb-label,.qlb-mini,.qlb-caption,.qlb-fine,.qlb-note,.qlb-key,.qlb-explain,.qlb-name')],brands=[...a.querySelectorAll('.qlb-brand')];return{minimum:Math.min(...tags.map(e=>parseFloat(getComputedStyle(e).fontSize))),brands:brands.map(h=>{const i=h.querySelector('img'),s=h.querySelector('span:last-child'),b=h.getBoundingClientRect(),ir=i.getBoundingClientRect(),sr=s.getBoundingClientRect(),f=getComputedStyle(s);return{date:s.textContent.trim(),single:sr.height<=parseFloat(f.lineHeight)+2,fit:sr.right<=b.right+1&&ir.right<=sr.left+1,font:parseFloat(f.fontSize)}})}}""")
+            require(mobile_vi['minimum']>=16 and len(mobile_vi['brands'])==16 and all(v['single'] and v['fit'] and v['font']>=15 and v['date']=='精选简报 · 2026.12.30' for v in mobile_vi['brands']),f'mobile brief reading labels and all 16 one-line date headers {width}px')
+
+        if width==390:
+            photo=page.locator('#s5 img[data-full="media/flip-c.jpeg"]')
+            photo.scroll_into_view_if_needed();photo.click()
+            require(page.locator('.qily-lightbox img').get_attribute('src')=='media/flip-c.jpeg','evidence lightbox uses original photo')
+            require(page.locator('.qily-lightbox img').evaluate('async(i)=>{await i.decode();return i.naturalWidth===1536&&i.naturalHeight===2048;}'),'full-resolution original photo decodes')
+            page.keyboard.press('Escape')
+            require(page.locator('.qily-lightbox').count()==0,'evidence original photo viewer closes')
         if width==390:
             im=page.locator('#s2 .qlb-cad-view img')
             im.scroll_into_view_if_needed();im.click()
