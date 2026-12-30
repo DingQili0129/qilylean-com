@@ -132,6 +132,27 @@ with sync_playwright() as p:
             flight.context.set_offline(False)
             flight.close()
             flight_browser.close()
+    # Review-approved 2026-12-30 edition: verify the actual new page, not only generic navigation.
+    brief='/briefs/archive/2026-12-30/'
+    for width,height in [(1363,936),(390,844),(320,800)]:
+        page.set_viewport_size({'width':width,'height':height})
+        page.goto(base+brief,wait_until='domcontentloaded')
+        page.wait_for_selector('#qily-brief-20261230 .qlb-sheet')
+        page.evaluate("""async()=>{for(const im of document.querySelectorAll('.qlb-brief img'))im.loading='eager';await Promise.all([...document.querySelectorAll('.qlb-brief img')].map(im=>im.decode().catch(()=>{})));}""")
+        result=page.evaluate("""()=>{const a=document.querySelector('#qily-brief-20261230'),imgs=[...a.querySelectorAll('img')],s=[...a.querySelectorAll('section.qlb-sheet')];return{width:innerWidth,scroll:document.documentElement.scrollWidth,sheets:s.length,imgs:imgs.length,decoded:imgs.filter(i=>i.complete&&i.naturalWidth>0).length,overflow:s.filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.id),inside:imgs.every(i=>{const r=i.getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2&&r.width>0&&r.height>0;}),sample:a.innerText.includes('94.8%'),planning:a.innerText.includes('并非已实现的人力节省'),review:a.innerText.includes('审阅稿')}}""")
+        print('brief 2026-12-30 visual metrics:',result,flush=True)
+        require(result['sheets']==16 and result['imgs']==16 and result['decoded']==16 and result['sample'] and result['planning'] and not result['review'],f'new briefing {width}px: 16 sections, all images decoded, evidence and forecast remain distinct')
+        require(result['scroll']<=width+2 and result['inside'] and not result['overflow'],f'new briefing {width}px: no page or sheet horizontal overflow')
+        if width==390:
+            im=page.locator('#s2 .qlb-cad-view img')
+            im.scroll_into_view_if_needed();im.click()
+            require(page.locator('.qily-lightbox').is_visible(),'mobile CAD original-image preview opens')
+            page.keyboard.press('Escape')
+            require(page.locator('.qily-lightbox').count()==0,'mobile original-image preview closes')
+    page.set_viewport_size({'width':1363,'height':936})
+    for route,selector in [('/', '.qily-home-brief1208'),('/briefs/', '[data-latest-brief-link]'),('/knowledge/', '[data-latest-brief-link]')]:
+        page.goto(base+route,wait_until='domcontentloaded')
+        require(page.locator(selector).first.get_attribute('href')==brief,'new briefing latest entry retained on '+route)
     browser.close()
 server.shutdown()
 print('FAIL' if errors else 'PASS',len(errors),'errors')
