@@ -12,3 +12,18 @@
 /* Exact original brand artwork, repeated in the 16 sheet headers only. */
 .qlb-brief .qlb-brand .qlb-brand-logo{display:block;width:190px;max-width:54%;height:auto;flex:0 1 auto;object-fit:contain;cursor:default;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
 @media(max-width:720px){.qlb-brief .qlb-brand .qlb-brand-logo{width:160px;max-width:53%}}
+
+/* 20261230 mobile reading: prose/evidence cards are one full-width reading row.
+   Keep short numeric metrics compact; the unpaired final metric uses the full row.
+   The desktop and print grids, content text, imagery and controls are unchanged. */
+@media screen and (max-width:720px){
+  #qily-brief-20261230 :is(.qlb-grid3:has(>.qlb-card),.qlb-grid4,.qlb-grid3.qlb-investment){
+    grid-template-columns:minmax(0,1fr);
+  }
+  #qily-brief-20261230 .qlb-grid3:not(.qlb-investment):has(>.qlb-metric:nth-child(3):last-child)>.qlb-metric:last-child{
+    grid-column:1/-1;
+  }
+  #qily-brief-20261230 .qlb-investment>.qlb-metric{
+    min-height:0;
+  }
+}
