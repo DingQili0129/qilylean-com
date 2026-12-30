@@ -8,3 +8,7 @@
 /* Preserve intrinsic aspect ratio at narrow widths after reserving image dimensions. */
 .qlb-brief .qlb-original-fig img,.qlb-brief .qlb-defect .qlb-drawing img{height:auto}
 .qlb-brief img{cursor:zoom-in}
+
+/* Exact original brand artwork, repeated in the 16 sheet headers only. */
+.qlb-brief .qlb-brand .qlb-brand-logo{display:block;width:190px;max-width:54%;height:auto;flex:0 1 auto;object-fit:contain;cursor:default;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+@media(max-width:720px){.qlb-brief .qlb-brand .qlb-brand-logo{width:160px;max-width:53%}}
