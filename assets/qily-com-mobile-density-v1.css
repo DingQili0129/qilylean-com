@@ -74,3 +74,18 @@
     .trust-evidence-links>a:is(:hover,:focus-visible){background:#ffe39b!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important;}
   }
 }
+
+/* 20261230: long explanatory proof/knowledge cards get a full reading row.
+   Compact navigation, small metric controls, process diagrams and desktop
+   layouts retain their existing arrangement. */
+@layer qilyComMobileDensity {
+  @media screen and (max-width:620px) {
+    main #qily-knowledge-assets .qily-proof-strip,
+    #knowledge-stats .knowledge-stat-grid {
+      grid-template-columns:minmax(0,1fr)!important;
+    }
+    main #qily-knowledge-assets .qily-proof-strip>.qily-proof-item {
+      min-height:0!important;height:auto!important;
+    }
+  }
+}
