@@ -163,6 +163,9 @@ with sync_playwright() as p:
         require(len(evidence)==3 and all(e['spans']==2 and e['fit'] and e['decoded'] and e['orig'] for e in evidence),f'C/D/E evidence headings and responsive images {width}px')
         if width==1363:
             require(max(e['size'] for e in evidence)-min(e['size'] for e in evidence)<1 and max(e['y'] for e in evidence)-min(e['y'] for e in evidence)<1,'desktop C/D/E image top axes match')
+        labels=page.locator('#qily-brief-20261230 :is(.qlb-label,.qlb-mini,.qlb-caption,.qlb-fine,.qlb-note,.qlb-key,.qlb-explain,.qlb-name,.qlb-footer)')
+        require(labels.evaluate_all("els=>els.every(e=>parseFloat(getComputedStyle(e).fontSize)>=16 && (e.scrollWidth<=e.clientWidth+2 || getComputedStyle(e).display==='inline'))"),f'all brief labels and annotations readable with no overflow {width}px')
+        require(page.locator('#qily-brief-20261230 .qlb-label').evaluate_all(f"els=>els.every(e=>parseFloat(getComputedStyle(e).fontSize)>={18 if width>720 else 16})"),f'card labels conform to desktop/mobile typography {width}px')
         if width>720:
             metadata=page.locator('.knowledge-brief-hero .lean-brief-date')
             require(metadata.text_content().strip()=='2026-12-30｜2026年第53周 · 本周精选 · 制造运营与生产系统改善' and metadata.evaluate("e=>e.getBoundingClientRect().height<=parseFloat(getComputedStyle(e).lineHeight)+2 && e.scrollWidth<=e.clientWidth+2"),'desktop standard date/week/category metadata on one line')
