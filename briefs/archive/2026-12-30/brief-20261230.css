@@ -102,3 +102,31 @@
   #qily-brief-20261230>.qlb-sheet:last-child{padding-bottom:20px}
  }
 }
+
+/* V10: same shared website briefing components as the 1208 and 1225 articles.
+   Compact paperless chapters, full-width native sections on the existing 1180px axis. */
+@media screen {
+ #qily-brief-20261230{max-width:none;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent}
+ #qily-brief-20261230>.qlb-sheet{display:block;padding:32px 40px;min-height:0;height:auto;margin:0;border:0;border-radius:0;background:#fff;overflow:visible}
+ #qily-brief-20261230>.qlb-sheet+.qlb-sheet{border-top:1px solid var(--line)}
+ #qily-brief-20261230>.qlb-sheet:first-child{padding-top:32px}
+ #qily-brief-20261230>.qlb-sheet:last-child{padding-bottom:32px}
+ #qily-brief-20261230 .qlb-section-inner{max-width:1180px;width:100%;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:15px;min-width:0}
+ #qily-brief-20261230 .qlb-heading{display:block;margin:0}
+ #qily-brief-20261230 .qlb-heading .qlb-headline{font-size:30px;line-height:1.2;margin:8px 0 0!important;letter-spacing:normal;color:#0f4b5a}
+ #qily-brief-20261230 .qlb-overview-graphic{display:flex;justify-content:center;align-items:center;background:var(--deep);border-radius:13px;padding:16px}
+ #qily-brief-20261230 .qlb-overview-graphic .qlb-hero-svg{display:block;width:min(100%,420px);height:auto;margin:0;max-height:none}
+ #qily-brief-20261230-toc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+ #qily-brief-20261230-toc>a{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;display:flex;align-items:center;justify-content:center;white-space:nowrap;text-align:center;font-weight:700;padding:10px 5px;line-height:1.4;font-size:14px;background:#fff;color:#0b4e60;border:1px solid #d6b467;border-radius:8px}
+ #qily-brief-20261230-toc>a:hover,#qily-brief-20261230-toc>a:focus-visible{background:#ffe39b}
+ @media(max-width:720px){
+  #qily-brief-20261230{margin:0;padding:0}
+  #qily-brief-20261230>.qlb-sheet{padding:24px 12px}
+  #qily-brief-20261230>.qlb-sheet:first-child{padding-top:24px}
+  #qily-brief-20261230>.qlb-sheet:last-child{padding-bottom:24px}
+  #qily-brief-20261230 .qlb-section-inner{gap:14px}
+  #qily-brief-20261230 .qlb-heading .qlb-headline{font-size:clamp(23px,6.2vw,26px)}
+  #qily-brief-20261230-toc{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #qily-brief-20261230-toc>a{font-size:13px}
+ }
+}
