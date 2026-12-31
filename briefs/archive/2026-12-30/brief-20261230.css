@@ -86,3 +86,19 @@
 #qily-brief-20261230 #s3 .qlb-logistics-direction{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;font-size:18px;font-weight:700;color:#0c4652;line-height:1.35;white-space:nowrap;padding:4px 0 0}
 #qily-brief-20261230 #s3 .qlb-logistics-arrow{font-size:28px;font-weight:800;line-height:1;color:#c82f2f}
 @media(max-width:360px){#qily-brief-20261230 #s3 .qlb-logistics-direction{font-size:16px}}
+
+/* V9: native web article, not sixteen simulated PDF sheets. Original content grid and media unchanged. */
+@media screen {
+ #qily-brief-20261230{max-width:1168px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0;overflow:visible}
+ #qily-brief-20261230>.qlb-sheet{min-height:0;height:auto;max-height:none;margin:0;border:0;border-radius:0;background:transparent;padding:28px 42px;gap:15px;overflow:visible;break-after:auto}
+ #qily-brief-20261230>.qlb-sheet+.qlb-sheet{border-top:1px solid var(--line)}
+ #qily-brief-20261230>.qlb-sheet:first-child{padding-top:30px}
+ #qily-brief-20261230>.qlb-sheet:last-child{padding-bottom:24px}
+ #qily-brief-20261230 .qlb-footer{margin-top:4px;padding-top:12px}
+ @media(max-width:720px){
+  #qily-brief-20261230{border:0;border-radius:0;padding:0 8px}
+  #qily-brief-20261230>.qlb-sheet{padding:22px 14px;gap:14px}
+  #qily-brief-20261230>.qlb-sheet:first-child{padding-top:20px}
+  #qily-brief-20261230>.qlb-sheet:last-child{padding-bottom:20px}
+ }
+}
