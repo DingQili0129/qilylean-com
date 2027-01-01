@@ -1,18 +1,19 @@
 {
- "generated": 446,
+ "generated": 453,
  "categories": {
   "AI知识": 1,
-  "公开资料": 4,
-  "学习记录": 1,
-  "知识资料": 2,
-  "改善方法": 8,
-  "制造知识": 14,
-  "精益制造": 1,
   "公开记录": 5,
-  "实践档案": 9,
-  "精选简报": 390,
+  "公开资料": 4,
+  "制造知识": 14,
   "参考资料": 9,
-  "工具资料": 1
+  "学习记录": 1,
+  "实践档案": 9,
+  "工具资料": 1,
+  "改善方法": 8,
+  "知识资料": 2,
+  "精益制造": 1,
+  "精选简报": 397,
+  "资源协同": 1
  },
  "items": [
   {
@@ -2690,12 +2691,54 @@
    "category": "精选简报",
    "url": "/briefs/archive/2026-12-30/",
    "title": "自动化的价值，取决于系统的稳定性｜精选简报｜QilyLean｜启力精益"
+  },
+  {
+   "source": "qilylean/daily/2027-01-02.html",
+   "category": "精选简报",
+   "url": "/briefs/archive/2027-01-02/",
+   "title": "沟通的智慧，决定改善的方向｜精选简报｜QilyLean｜启力精益"
+  },
+  {
+   "source": "qilylean/daily/2026-12-25.html",
+   "category": "精选简报",
+   "url": "/briefs/archive/2026-12-25/",
+   "title": "2027｜生产系统设计与制造运营攻坚｜精选简报｜QilyLean｜启力精益"
+  },
+  {
+   "source": "qilylean/daily/2026-12-16.html",
+   "category": "精选简报",
+   "url": "/briefs/archive/2026-12-16/",
+   "title": "责任心、认知力与创造力｜精选简报｜QilyLean｜启力精益"
+  },
+  {
+   "source": "qilylean/daily/2026-12-06.html",
+   "category": "精选简报",
+   "url": "/briefs/archive/2026-12-06/",
+   "title": "制造业真正的竞争力：让真实数据形成闭环｜精选简报｜QilyLean｜启力精益"
+  },
+  {
+   "source": "qilylean/daily/2026-11-29.html",
+   "category": "精选简报",
+   "url": "/briefs/archive/2026-11-29/",
+   "title": "销售是方向盘，工程是发动机，管理层卓越执行力决定企业能否走得更快、更稳、更远｜精选简报｜QilyLean｜启力精益"
+  },
+  {
+   "source": "qilylean/daily/2026-11-26.html",
+   "category": "精选简报",
+   "url": "/briefs/archive/2026-11-26/",
+   "title": "让改善走在制造之前：从现场降本到全价值链价值创造｜精选简报｜QilyLean｜启力精益"
+  },
+  {
+   "source": "qilylean/daily/2026-11-21.html",
+   "category": "精选简报",
+   "url": "/briefs/archive/2026-11-21/",
+   "title": "居安思危｜从备份的念头，到中国站独立运行｜精选简报｜QilyLean｜启力精益"
   }
  ],
  "front_groups": {
   "briefs": {
    "name": "精选简报",
-   "count": 389,
+   "count": 397,
    "url": "/briefs/",
    "description": "制造工程、精益改善、IE、数智化与行业观察的长期精选简报档案。"
   },
@@ -2737,7 +2780,8 @@
   }
  },
  "brief_years": {
-  "2026": 50,
+  "2027": 1,
+  "2026": 57,
   "2025": 52,
   "2024": 53,
   "2023": 52,

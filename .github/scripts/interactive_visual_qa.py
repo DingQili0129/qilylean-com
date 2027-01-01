@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only browser QA on a checked-out static site, not the production host."""
 from functools import partial
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -173,6 +174,12 @@ with sync_playwright() as p:
             mobile_vi=page.evaluate("""()=>{const a=document.querySelector('#qily-brief-20261230'),tags=[...a.querySelectorAll('.qlb-label,.qlb-mini,.qlb-caption,.qlb-fine,.qlb-note,.qlb-key,.qlb-explain,.qlb-name')],d=document.querySelector('.knowledge-brief-hero .lean-brief-date'),r=d.getBoundingClientRect(),f=getComputedStyle(d);return{minimum:Math.min(...tags.map(e=>parseFloat(getComputedStyle(e).fontSize))),date:d.textContent.trim(),dateText:d.querySelector('time').textContent.trim(),dateSingle:d.querySelector('time').getClientRects().length===1,fit:d.scrollWidth<=d.clientWidth+2,lines:Math.round(r.height/parseFloat(f.lineHeight)),font:parseFloat(f.fontSize)}}""")
             require(mobile_vi['minimum']>=16 and mobile_vi['dateSingle'] and mobile_vi['fit'] and 1<=mobile_vi['lines']<=3 and mobile_vi['font']>=15 and mobile_vi['dateText']=='2026-12-30' and mobile_vi['date']=='2026-12-30｜2026年第53周 · 本周精选 · 制造运营与生产系统改善',f'mobile brief readable labels and standard date/week/category metadata without clipping {width}px')
 
+        expected_photo_labels = ['A｜错位 · 箱外仰视','B｜错位 · 箱外仰视','C｜错位、翻边 · 箱外仰视','D｜错位、翻边 · 箱外局部斜视','E｜翻边 · 箱外局部斜视','F｜重叠 · 箱外斜仰视','G｜重叠 · 箱外斜仰视']
+        actual_photo_labels = [' '.join(x.split()) for x in page.locator('#s4 h3,#s5 h3,#s7 h3').all_text_contents()]
+        require(actual_photo_labels==expected_photo_labels, f'V11 physical evidence viewpoint labels retained {width}px')
+        for section,filename,meaning in [('s8','offset-diagram-v11.svg','异常观察'),('s9','improvement-diagram-v11.svg','改善构思')]:
+            diagram=page.locator('#'+section+' img')
+            require(diagram.count()==1 and diagram.get_attribute('src')=='media/'+filename and diagram.get_attribute('data-full')=='media/'+filename and meaning in page.locator('#'+section).inner_text(),f'V11 {section} observation vs proposal and original image reference retained')
         if width==390:
             page.locator('#qily-brief-20261230-toc a[href="#s4"]').click()
             require(page.evaluate("location.hash")=="#s4","shared directory jumps to selected chapter")
@@ -189,9 +196,38 @@ with sync_playwright() as p:
             page.keyboard.press('Escape')
             require(page.locator('.qily-lightbox').count()==0,'mobile original-image preview closes')
     page.set_viewport_size({'width':1363,'height':936})
+    latest=json.loads((ROOT/'qilylean/site-data.json').read_text())['briefings']['latest']['url']
     for route,selector in [('/', '.qily-home-brief1208'),('/briefs/', '[data-latest-brief-link]'),('/knowledge/', '[data-latest-brief-link]')]:
+        # Test static fallback independently of the metadata fetch.
+        page.route('**/qilylean/site-data.json',lambda route:route.abort())
         page.goto(base+route,wait_until='domcontentloaded')
-        require(page.locator(selector).first.get_attribute('href')==brief,'new briefing latest entry retained on '+route)
+        links=page.locator(selector).evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
+        require(bool(links) and all(link==latest for link in links),'latest static fallback matches site-data on '+route)
+        page.unroute('**/qilylean/site-data.json')
+        page.goto(base+route,wait_until='domcontentloaded')
+        require(page.locator(selector).count()>0 and all(x==latest for x in page.locator(selector).evaluate_all("els=>els.map(e=>e.getAttribute('href'))")),'latest dynamic entry matches site-data on '+route)
+    # 2027-01-02 is a second fixed fixture; keep all earlier edition checks above.
+    edition='/briefs/archive/2027-01-02/'
+    for width,height in [(1920,1000),(1363,936),(768,1000),(390,844),(375,812)]:
+        page.set_viewport_size({'width':width,'height':height})
+        page.goto(base+edition,wait_until='domcontentloaded')
+        page.wait_for_selector('#qily-brief-20270102')
+        metrics=page.evaluate('''()=>{let a=document.querySelector('#qily-brief-20270102'),e=document.querySelector('.qlc-eyebrow'),s=getComputedStyle(e),g=document.querySelector('.qlc-scenes'),c=[...g.children],flo=[...a.querySelectorAll('.qlc-flow')],bar=document.querySelector('.qlc-stack'),w=bar.getBoundingClientRect().width,parts=[...bar.children].map(x=>x.getBoundingClientRect().width/w),texts=[...a.querySelectorAll('p,li,td,th,h2,h3,strong,a,figcaption')].filter(x=>x.getBoundingClientRect().width>0&&x.getBoundingClientRect().height>0);return{sections:a.querySelectorAll(':scope>.qlc-section').length,toc:document.querySelectorAll('#qily-brief-20270102-toc a').length,overflow:document.documentElement.scrollWidth>innerWidth+2,articleOverflow:a.scrollWidth>a.clientWidth+2,labels:Math.min(...texts.map(x=>parseFloat(getComputedStyle(x).fontSize))),eyebrow:[parseFloat(s.fontSize),s.fontWeight,parseFloat(s.letterSpacing)],columns:getComputedStyle(g).gridTemplateColumns.split(' ').length,sceneCount:c.length,equalCards:Math.max(...c.map(x=>x.getBoundingClientRect().height))-Math.min(...c.map(x=>x.getBoundingClientRect().height))<2,skills:a.querySelectorAll('.qlc-skills .qlc-card').length,flow:flo.map(x=>x.children.length),parts,cycle:[...a.querySelectorAll('.qlc-pdca h3')].map(x=>x.innerText),cover:document.querySelector('meta[property="og:image"]').content,previous:[...document.querySelectorAll('.brief-adjacent a')].filter(x=>x.innerText.includes('上一期')).map(x=>x.getAttribute('href')),source:!!a.querySelector('a[href="https://www.tiktok.com/@limuzsfmqus/video/7724740663765372190"]')}}''')
+        print('brief 2027-01-02 metrics:',metrics,flush=True)
+        require(metrics['sections']==8 and metrics['toc']==8 and metrics['labels']>=16 and not metrics['overflow'] and not metrics['articleOverflow'],f'2027 briefing {width}px all eight chapters, readable text and no overflow')
+        require(metrics['eyebrow'][0]==21 and metrics['eyebrow'][1]=='400' and abs(metrics['eyebrow'][2]-.735)<.02,'2027 VI English eyebrow')
+        require(metrics['sceneCount']==metrics['skills']==6 and metrics['columns']==(3 if width>800 else 1) and (metrics['equalCards'] or width<=800) and metrics['flow']==[5,5],'2027 responsive card and parallel flow structure')
+        require(all(abs(x-y)<.005 for x,y in zip(metrics['parts'],[52/58,3/58,3/58])) and metrics['cycle']==['P｜计划','D｜执行','C｜检查','A｜处置'],'2027 exact sample ratios and PDCA direction')
+        require(metrics['source'] and metrics['cover'].endswith('/2027-01-02/cover.png') and metrics['previous']==[brief,brief],'2027 source credit, cover, previous-edition navigation')
+    page.goto(base+brief,wait_until='domcontentloaded')
+    require(page.locator('.brief-adjacent a[href="'+edition+'"]').count()==2,'2026-12-30 top and bottom point forward to 2027 edition')
+    page.goto(base+'/briefs/?year=2027#brief-directory',wait_until='domcontentloaded')
+    page.wait_for_function("document.querySelector('#briefFilterStatus').innerText.includes('2027年')")
+    require(page.locator('#briefCuratedGrid article:visible').count()==1 and page.locator('#briefCuratedGrid article:visible h2 a').get_attribute('href')==edition,'2027 filter shows exactly new edition')
+    page.locator('#briefSearch').fill('5Why')
+    require(page.locator('#briefCuratedGrid article:visible').count()==1,'search finds new 2027 article')
+    page.locator('#briefSearch').fill('ZZZ-NO-MATCH-2027')
+    require(page.locator('#briefCuratedGrid article:visible').count()==0,'no-match search is empty')
     browser.close()
 server.shutdown()
 print('FAIL' if errors else 'PASS',len(errors),'errors')

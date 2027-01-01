@@ -1,0 +1,111 @@
+/* QilyLean 2027 new-year brief — native HTML, responsive diagrams, scoped only to this article. */
+html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-hero .qlc-eyebrow{
+  font-size:21px!important;font-weight:400!important;letter-spacing:.035em!important;line-height:1.5!important;white-space:normal!important;
+}
+html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-hero .lean-brief-date{
+  font-size:20px!important;line-height:1.72!important;
+}
+html body main#main[data-qily-knowledge-brief="communication-20270102"] .lean-brief-date time{white-space:nowrap!important}
+html body main#main #qily-brief-20270102-toc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1180px;margin:16px auto 0;padding:0 12px}
+#qily-brief-20270102-toc a{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #d8b66e!important;border-radius:5px!important;background:#fff!important;color:#0b3f4b!important;font-size:18px!important;min-height:44px;padding:8px 10px;text-decoration:none}
+#qily-brief-20270102-toc a:hover,#qily-brief-20270102-toc a:focus-visible{background:#ffe39b!important;color:#12343b!important}
+html body main#main #qily-brief-20270102{
+ --deep:#0b3f4b;--ink:#17322d;--teal:#176c6b;--mint:#edf8f5;--line:#c6dfd9;--gold:#d8b66e;--warm:#fff4e5;--warm-ink:#80512a;--warm-line:#e6c89b;
+ box-sizing:border-box;width:100%;max-width:1180px!important;margin:18px auto 28px!important;padding:0 12px!important;background:#fff!important;color:var(--ink)!important;font-size:18px!important;line-height:1.72!important;
+}
+#qily-brief-20270102 *{box-sizing:border-box;min-width:0}
+html body main#main #qily-brief-20270102 .qlc-section{
+ max-width:none!important;margin:0!important;padding:24px 22px 30px!important;min-height:0!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;scroll-margin-top:115px;overflow:visible!important;content-visibility:visible!important;
+}
+html body main#main #qily-brief-20270102 .qlc-inner{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:14px}
+html body main#main #qily-brief-20270102 .qlc-heading{margin:0!important;padding:0!important;border-bottom:2px solid var(--gold);padding-bottom:10px!important}
+html body main#main #qily-brief-20270102 h2{font-size:28px!important;line-height:1.4!important;font-weight:750!important;color:var(--deep)!important;margin:0!important;letter-spacing:0!important;text-align:left!important}
+html body main#main #qily-brief-20270102 h3{font-size:21px!important;line-height:1.45!important;font-weight:700!important;color:var(--deep)!important;margin:0 0 8px!important;text-align:left!important}
+html body main#main #qily-brief-20270102 :is(p,li,td,th,figcaption,span,strong,a){font-size:18px!important;line-height:1.65!important;overflow-wrap:break-word;word-break:normal;text-align:left}
+html body main#main #qily-brief-20270102 p{margin:0!important}
+#qily-brief-20270102 ul{padding-left:1.4em;margin:0;display:grid;gap:7px}
+#qily-brief-20270102 .qlc-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;grid-auto-rows:1fr}
+#qily-brief-20270102 .qlc-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;grid-auto-rows:1fr}
+#qily-brief-20270102 .qlc-card{padding:18px;background:var(--mint);border:1px solid var(--line);border-radius:8px!important;margin:0!important;display:flex;flex-direction:column;gap:10px;overflow:visible!important;box-shadow:none!important}
+#qily-brief-20270102 .qlc-scenes .qlc-card{background:#fff;display:grid;grid-template-rows:auto 1fr 1fr}
+#qily-brief-20270102 .qlc-question{padding:12px;border-radius:4px;display:flex;flex-direction:column;gap:6px}
+#qily-brief-20270102 .qlc-warm{--lane-bg:var(--warm);--lane-border:var(--warm-line);--lane-ink:var(--warm-ink);background:var(--warm);border:1px solid var(--warm-line);color:var(--warm-ink)}
+#qily-brief-20270102 .qlc-cool{--lane-bg:var(--mint);--lane-border:var(--line);--lane-ink:var(--deep);background:var(--mint);border:1px solid var(--line);color:var(--deep)}
+html body main#main #qily-brief-20270102 .qlc-warm strong{color:var(--warm-ink)!important}
+html body main#main #qily-brief-20270102 .qlc-cool strong{color:var(--deep)!important}
+#qily-brief-20270102 .qlc-panel{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px;margin:0!important}
+#qily-brief-20270102 .qlc-lanes{display:grid;gap:14px}
+#qily-brief-20270102 .qlc-flow-lane{padding:14px;border-radius:6px}
+#qily-brief-20270102 .qlc-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:0;margin:0;list-style:none}
+#qily-brief-20270102 .qlc-flow li{position:relative;padding:12px 8px;border:1px solid var(--lane-border);background:white;color:var(--lane-ink);font-weight:700;text-align:center!important;border-radius:4px;display:grid;place-items:center}
+#qily-brief-20270102 .qlc-flow li:not(:last-child)::after{content:'→';position:absolute;right:-24px;top:50%;transform:translateY(-50%);width:24px;text-align:center;color:var(--lane-ink);font-weight:700;font-size:21px;line-height:1}
+#qily-brief-20270102 .qlc-flow li:last-child{background:var(--lane-ink);color:white!important}
+#qily-brief-20270102 .qlc-accent{border-left:4px solid var(--gold);padding:14px 18px;background:#f7fbfa;display:grid;gap:5px}
+#qily-brief-20270102 .qlc-dual .qlc-card-banner{background:var(--deep);color:#fff;font-weight:700;font-size:20px;padding:10px 14px;border-radius:4px}
+#qily-brief-20270102 .qlc-dual ol{margin:0;padding-left:1.5em;display:grid;gap:8px}
+#qily-brief-20270102 .qlc-tag{display:inline-block;width:max-content;background:var(--deep);color:#fff!important;padding:3px 10px;font-weight:700;border-radius:4px;font-size:18px!important}
+#qily-brief-20270102 .qlc-defects .qlc-card{justify-content:center;min-height:64px}
+#qily-brief-20270102 .qlc-chart{display:grid;gap:15px}
+#qily-brief-20270102 .qlc-stat{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;background:var(--mint);border:1px solid var(--line);padding:14px;border-radius:4px}
+html body main#main #qily-brief-20270102 .qlc-stat strong{font-size:38px!important;line-height:1.2!important;color:var(--deep)!important}
+#qily-brief-20270102 .qlc-stack{height:42px;display:flex;gap:0!important;width:100%;overflow:hidden;border-radius:4px}
+#qily-brief-20270102 .qlc-stack span{min-width:0!important;flex-basis:0!important;padding:0!important;border:0!important}
+#qily-brief-20270102 .qlc-seg-a{background:#176c6b!important}
+#qily-brief-20270102 .qlc-seg-b{background:#d8b66e!important}
+#qily-brief-20270102 .qlc-seg-c{background:#b75043!important}
+#qily-brief-20270102 .qlc-legend{display:flex;flex-wrap:wrap;gap:14px}
+#qily-brief-20270102 .qlc-legend span{display:inline-flex;align-items:center;gap:8px}
+#qily-brief-20270102 .qlc-legend i{width:16px;height:16px;flex:none;border-radius:2px}
+#qily-brief-20270102 .qlc-data{width:100%;table-layout:fixed;border-collapse:collapse;max-width:100%;margin:0}
+#qily-brief-20270102 .qlc-data :is(th,td){border:1px solid var(--line);padding:10px;white-space:normal!important;word-break:normal}
+#qily-brief-20270102 .qlc-data th{background:var(--deep);color:white!important;font-weight:700}
+#qily-brief-20270102 .qlc-data :is(th,td):first-child{width:60%}
+#qily-brief-20270102 .qlc-note{font-size:16px!important;line-height:1.6!important;color:#526c68}
+#qily-brief-20270102 .qlc-link{display:inline-flex;background:white!important;color:var(--deep)!important;border:1px solid var(--gold)!important;border-radius:4px!important;padding:10px 14px;font-size:18px!important;max-width:100%;text-decoration:none;line-height:1.5}
+#qily-brief-20270102 .qlc-link:hover,#qily-brief-20270102 .qlc-link:focus-visible{background:#ffe39b!important;color:#12343b!important}
+#qily-brief-20270102 .qlc-cycle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);grid-template-areas:"p pd d" "ap core dc" "a ca c";grid-template-rows:auto minmax(70px,auto) auto;gap:12px;align-items:stretch}
+#qily-brief-20270102 .qlc-p{grid-area:p}#qily-brief-20270102 .qlc-d{grid-area:d}#qily-brief-20270102 .qlc-c{grid-area:c}#qily-brief-20270102 .qlc-a{grid-area:a}
+#qily-brief-20270102 .qlc-pdca{padding:16px;background:var(--mint);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;justify-content:center}
+#qily-brief-20270102 .qlc-pd{grid-area:pd}#qily-brief-20270102 .qlc-dc{grid-area:dc}#qily-brief-20270102 .qlc-ca{grid-area:ca}#qily-brief-20270102 .qlc-ap{grid-area:ap}
+html body main#main #qily-brief-20270102 .qlc-cycle-arrow{display:grid;place-items:center;font-size:34px!important;color:var(--teal)!important;font-weight:700;text-align:center!important;line-height:1!important}
+#qily-brief-20270102 .qlc-center{grid-area:core;display:grid;place-items:center;padding:12px;background:var(--deep);border:1px solid var(--gold);border-radius:6px}
+html body main#main #qily-brief-20270102 .qlc-center strong{color:#ffe39b!important;font-size:20px!important;text-align:center!important}
+#qily-brief-20270102 .qlc-return{display:none!important}
+#qily-brief-20270102 .qlc-closing{background:var(--deep)!important;color:#fff!important;border:1px solid var(--gold);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:14px}
+html body main#main #qily-brief-20270102 .qlc-closing p{color:#fff!important}
+#qily-brief-20270102 .qlc-quote{color:#ffe39b!important;font-size:36px!important;font-weight:800;line-height:1.35;letter-spacing:0}
+#qily-brief-20270102 .qlc-closing-list{display:grid;gap:5px;padding:14px 0;border-top:1px solid rgba(216,182,110,.6);border-bottom:1px solid rgba(216,182,110,.6)}
+html body main#main #qily-brief-20270102 .qlc-signature{color:#ffe39b!important;font-size:24px!important;font-weight:700}
+#qily-brief-20270102 .qlc-source{border-left:4px solid var(--gold);padding:16px 18px;background:#f7fbfa;display:grid;gap:12px}
+@media(max-width:800px){
+ html body main#main #qily-brief-20270102{padding:0 10px!important}
+ html body main#main #qily-brief-20270102 .qlc-section{padding:22px 10px!important}
+ html body main#main #qily-brief-20270102 h2{font-size:23px!important}
+ html body main#main #qily-brief-20270102 h3{font-size:20px!important}
+ html body main#main #qily-brief-20270102 :is(p,li,td,th,figcaption,span,strong,a){font-size:16px!important;line-height:1.65!important;text-align:left}
+ html body main#main #qily-brief-20270102-toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #qily-brief-20270102-toc a{font-size:16px!important}
+ #qily-brief-20270102 .qlc-grid3,#qily-brief-20270102 .qlc-grid2{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+ #qily-brief-20270102 .qlc-flow{grid-template-columns:minmax(0,1fr);gap:23px}
+ #qily-brief-20270102 .qlc-flow li{text-align:left!important;justify-items:start;padding:10px 14px}
+ #qily-brief-20270102 .qlc-flow li:not(:last-child)::after{content:'↓';top:auto;bottom:-23px;left:50%;right:auto;transform:translateX(-50%);height:23px;line-height:1}
+ #qily-brief-20270102 .qlc-panel{padding:12px}
+ #qily-brief-20270102 .qlc-card{padding:14px}
+ #qily-brief-20270102 .qlc-cycle{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;gap:8px}
+ #qily-brief-20270102 .qlc-cycle>*{grid-area:auto!important}
+ #qily-brief-20270102 .qlc-center{order:0}
+ #qily-brief-20270102 .qlc-p{order:1}#qily-brief-20270102 .qlc-pd{order:2}#qily-brief-20270102 .qlc-d{order:3}#qily-brief-20270102 .qlc-dc{order:4}#qily-brief-20270102 .qlc-c{order:5}#qily-brief-20270102 .qlc-ca{order:6}#qily-brief-20270102 .qlc-a{order:7}#qily-brief-20270102 .qlc-return{order:8;display:block!important;color:var(--deep)!important;border-left:3px solid var(--gold);padding:8px 12px}
+ #qily-brief-20270102 .qlc-ap{display:none!important}
+ html body main#main #qily-brief-20270102 .qlc-cycle-arrow{font-size:0!important}
+ html body main#main #qily-brief-20270102 .qlc-cycle-arrow::after{content:'↓';font-size:26px;line-height:1;text-align:center}
+ #qily-brief-20270102 .qlc-closing{padding:20px}
+ #qily-brief-20270102 .qlc-quote{font-size:27px!important}
+ #qily-brief-20270102 .qlc-data :is(td,th){padding:8px 5px}
+ #qily-brief-20270102 .qlc-data :is(td,th):first-child{width:54%}
+ html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-hero .lean-brief-date{font-size:18px!important}
+}
+
+html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-chunk{display:inline-block;font-size:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;white-space:nowrap!important;color:inherit!important;line-height:inherit!important}
+html body main#main[data-qily-knowledge-brief="communication-20270102"] .qlc-meta-chunk{display:inline-block;white-space:nowrap!important;font-size:inherit!important;line-height:inherit!important}
+html body main#main #qily-brief-20270102 .qlc-center strong{text-wrap:balance!important}
+@media(max-width:800px){html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-chunk{display:block}}
