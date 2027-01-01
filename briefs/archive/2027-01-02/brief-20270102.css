@@ -63,7 +63,7 @@ html body main#main #qily-brief-20270102 .qlc-stat strong{font-size:38px!importa
 #qily-brief-20270102 .qlc-note{font-size:16px!important;line-height:1.6!important;color:#526c68}
 #qily-brief-20270102 .qlc-link{display:inline-flex;background:white!important;color:var(--deep)!important;border:1px solid var(--gold)!important;border-radius:4px!important;padding:10px 14px;font-size:18px!important;max-width:100%;text-decoration:none;line-height:1.5}
 #qily-brief-20270102 .qlc-link:hover,#qily-brief-20270102 .qlc-link:focus-visible{background:#ffe39b!important;color:#12343b!important}
-#qily-brief-20270102 .qlc-cycle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);grid-template-areas:"p pd d" "ap core dc" "a ca c";grid-template-rows:auto minmax(70px,auto) auto;gap:12px;align-items:stretch}
+#qily-brief-20270102 .qlc-cycle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"p pd d" "ap core dc" "a ca c";grid-template-rows:auto minmax(70px,auto) auto;gap:12px;align-items:stretch}
 #qily-brief-20270102 .qlc-p{grid-area:p}#qily-brief-20270102 .qlc-d{grid-area:d}#qily-brief-20270102 .qlc-c{grid-area:c}#qily-brief-20270102 .qlc-a{grid-area:a}
 #qily-brief-20270102 .qlc-pdca{padding:16px;background:var(--mint);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;justify-content:center}
 #qily-brief-20270102 .qlc-pd{grid-area:pd}#qily-brief-20270102 .qlc-dc{grid-area:dc}#qily-brief-20270102 .qlc-ca{grid-area:ca}#qily-brief-20270102 .qlc-ap{grid-area:ap}
@@ -105,7 +105,7 @@ html body main#main #qily-brief-20270102 .qlc-signature{color:#ffe39b!important;
  html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-hero .lean-brief-date{font-size:18px!important}
 }
 
-html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-chunk{display:inline-block;font-size:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;white-space:nowrap!important;color:inherit!important;line-height:inherit!important}
-html body main#main[data-qily-knowledge-brief="communication-20270102"] .qlc-meta-chunk{display:inline-block;white-space:nowrap!important;font-size:inherit!important;line-height:inherit!important}
+html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-break{display:none}
+html body main#main[data-qily-knowledge-brief="communication-20270102"] .qlc-meta-chunk{display:inline-block;white-space:nowrap!important;font-size:inherit!important;line-height:inherit!important;color:#35565e!important;-webkit-text-fill-color:#35565e!important}
 html body main#main #qily-brief-20270102 .qlc-center strong{text-wrap:balance!important}
-@media(max-width:800px){html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-chunk{display:block}}
+@media(max-width:800px){html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-break{display:revert!important}}
