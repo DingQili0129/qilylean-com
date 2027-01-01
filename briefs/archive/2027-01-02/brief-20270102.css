@@ -7,11 +7,11 @@ html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowled
 }
 html body main#main[data-qily-knowledge-brief="communication-20270102"] .lean-brief-date time{white-space:nowrap!important}
 html body main#main #qily-brief-20270102-toc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1180px;margin:16px auto 0;padding:0 12px}
-#qily-brief-20270102-toc a{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #d8b66e!important;border-radius:5px!important;background:#fff!important;color:#0b3f4b!important;font-size:18px!important;min-height:44px;padding:8px 10px;text-decoration:none}
+#qily-brief-20270102-toc a{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #d8b66e!important;border-radius:5px!important;background:#fff!important;color:#0b3f4b!important;font-size:20px!important;min-height:44px;padding:8px 10px;text-decoration:none}
 #qily-brief-20270102-toc a:hover,#qily-brief-20270102-toc a:focus-visible{background:#ffe39b!important;color:#12343b!important}
 html body main#main #qily-brief-20270102{
  --deep:#0b3f4b;--ink:#17322d;--teal:#176c6b;--mint:#edf8f5;--line:#c6dfd9;--gold:#d8b66e;--warm:#fff4e5;--warm-ink:#80512a;--warm-line:#e6c89b;
- box-sizing:border-box;width:100%;max-width:1180px!important;margin:18px auto 28px!important;padding:0 12px!important;background:#fff!important;color:var(--ink)!important;font-size:18px!important;line-height:1.72!important;
+ box-sizing:border-box;width:100%;max-width:1180px!important;margin:18px auto 28px!important;padding:0 12px!important;background:#fff!important;color:var(--ink)!important;font-size:20px!important;line-height:1.72!important;
 }
 #qily-brief-20270102 *{box-sizing:border-box;min-width:0}
 html body main#main #qily-brief-20270102 .qlc-section{
@@ -20,8 +20,8 @@ html body main#main #qily-brief-20270102 .qlc-section{
 html body main#main #qily-brief-20270102 .qlc-inner{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:14px}
 html body main#main #qily-brief-20270102 .qlc-heading{margin:0!important;padding:0!important;border-bottom:2px solid var(--gold);padding-bottom:10px!important}
 html body main#main #qily-brief-20270102 h2{font-size:28px!important;line-height:1.4!important;font-weight:750!important;color:var(--deep)!important;margin:0!important;letter-spacing:0!important;text-align:left!important}
-html body main#main #qily-brief-20270102 h3{font-size:21px!important;line-height:1.45!important;font-weight:700!important;color:var(--deep)!important;margin:0 0 8px!important;text-align:left!important}
-html body main#main #qily-brief-20270102 :is(p,li,td,th,figcaption,span,strong,a){font-size:18px!important;line-height:1.65!important;overflow-wrap:break-word;word-break:normal;text-align:left}
+html body main#main #qily-brief-20270102 h3{font-size:22px!important;line-height:1.45!important;font-weight:700!important;color:var(--deep)!important;margin:0 0 8px!important;text-align:left!important}
+html body main#main #qily-brief-20270102 :is(p,li,td,th,figcaption,span,strong,a,small){font-size:20px!important;line-height:1.65!important;overflow-wrap:break-word;word-break:normal;text-align:left}
 html body main#main #qily-brief-20270102 p{margin:0!important}
 #qily-brief-20270102 ul{padding-left:1.4em;margin:0;display:grid;gap:7px}
 #qily-brief-20270102 .qlc-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;grid-auto-rows:1fr}
@@ -60,7 +60,7 @@ html body main#main #qily-brief-20270102 .qlc-stat strong{font-size:38px!importa
 #qily-brief-20270102 .qlc-data :is(th,td){border:1px solid var(--line);padding:10px;white-space:normal!important;word-break:normal}
 #qily-brief-20270102 .qlc-data th{background:var(--deep);color:white!important;font-weight:700}
 #qily-brief-20270102 .qlc-data :is(th,td):first-child{width:60%}
-#qily-brief-20270102 .qlc-note{font-size:16px!important;line-height:1.6!important;color:#526c68}
+#qily-brief-20270102 .qlc-note{font-size:18px!important;line-height:1.6!important;color:#526c68}
 #qily-brief-20270102 .qlc-link{display:inline-flex;background:white!important;color:var(--deep)!important;border:1px solid var(--gold)!important;border-radius:4px!important;padding:10px 14px;font-size:18px!important;max-width:100%;text-decoration:none;line-height:1.5}
 #qily-brief-20270102 .qlc-link:hover,#qily-brief-20270102 .qlc-link:focus-visible{background:#ffe39b!important;color:#12343b!important}
 #qily-brief-20270102 .qlc-cycle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);grid-template-areas:"p pd d" "ap core dc" "a ca c";grid-template-rows:auto minmax(70px,auto) auto;gap:12px;align-items:stretch}
@@ -76,15 +76,14 @@ html body main#main #qily-brief-20270102 .qlc-closing p{color:#fff!important}
 #qily-brief-20270102 .qlc-quote{color:#ffe39b!important;font-size:36px!important;font-weight:800;line-height:1.35;letter-spacing:0}
 #qily-brief-20270102 .qlc-closing-list{display:grid;gap:5px;padding:14px 0;border-top:1px solid rgba(216,182,110,.6);border-bottom:1px solid rgba(216,182,110,.6)}
 html body main#main #qily-brief-20270102 .qlc-signature{color:#ffe39b!important;font-size:24px!important;font-weight:700}
-#qily-brief-20270102 .qlc-source{border-left:4px solid var(--gold);padding:16px 18px;background:#f7fbfa;display:grid;gap:12px}
 @media(max-width:800px){
  html body main#main #qily-brief-20270102{padding:0 10px!important}
  html body main#main #qily-brief-20270102 .qlc-section{padding:22px 10px!important}
- html body main#main #qily-brief-20270102 h2{font-size:23px!important}
- html body main#main #qily-brief-20270102 h3{font-size:20px!important}
- html body main#main #qily-brief-20270102 :is(p,li,td,th,figcaption,span,strong,a){font-size:16px!important;line-height:1.65!important;text-align:left}
+ html body main#main #qily-brief-20270102 h2{font-size:24px!important}
+ html body main#main #qily-brief-20270102 h3{font-size:22px!important}
+ html body main#main #qily-brief-20270102 :is(p,li,td,th,figcaption,span,strong,a,small){font-size:18px!important;line-height:1.65!important;text-align:left}
  html body main#main #qily-brief-20270102-toc{grid-template-columns:repeat(2,minmax(0,1fr))}
- #qily-brief-20270102-toc a{font-size:16px!important}
+ #qily-brief-20270102-toc a{font-size:18px!important}
  #qily-brief-20270102 .qlc-grid3,#qily-brief-20270102 .qlc-grid2{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  #qily-brief-20270102 .qlc-flow{grid-template-columns:minmax(0,1fr);gap:23px}
  #qily-brief-20270102 .qlc-flow li{text-align:left!important;justify-items:start;padding:10px 14px}
@@ -102,10 +101,18 @@ html body main#main #qily-brief-20270102 .qlc-signature{color:#ffe39b!important;
  #qily-brief-20270102 .qlc-quote{font-size:27px!important}
  #qily-brief-20270102 .qlc-data :is(td,th){padding:8px 5px}
  #qily-brief-20270102 .qlc-data :is(td,th):first-child{width:54%}
- html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-hero .lean-brief-date{font-size:18px!important}
+ html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-hero .lean-brief-date{font-size:20px!important}
 }
 
 html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-break{display:none}
 html body main#main[data-qily-knowledge-brief="communication-20270102"] .qlc-meta-chunk{display:inline-block;white-space:nowrap!important;font-size:inherit!important;line-height:inherit!important;color:#35565e!important;-webkit-text-fill-color:#35565e!important}
 html body main#main #qily-brief-20270102 .qlc-center strong{text-wrap:balance!important}
 @media(max-width:800px){html body main#main[data-qily-knowledge-brief="communication-20270102"] #briefTitle .qlc-title-break{display:revert!important}}
+
+/* 2027-01-02 owner review: genuine readability increase, only this brief. */
+html body main#main #qily-brief-20270102 :is(.qlc-note,.qlc-tag,.qily-knowledge-chain small){font-size:18px!important}
+html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-top-nav .brief-adjacent :is(a,span){font-size:20px!important}
+@media(max-width:800px){
+ html body main#main #qily-brief-20270102{font-size:18px!important}
+ html body main#main[data-qily-knowledge-brief="communication-20270102"] .knowledge-brief-top-nav .brief-adjacent :is(a,span){font-size:18px!important}
+}
