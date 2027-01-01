@@ -37,7 +37,7 @@
         var matches = (!briefYear || (card.getAttribute('data-date') || '').indexOf(briefYear + '-') === 0) &&
           (!query || (card.getAttribute('data-search') || card.textContent).normalize('NFKC').toLocaleLowerCase('zh-CN').includes(query));
         card.hidden = !matches;
-        if (matches) { card.style.removeProperty('display'); visible += 1; }
+        if (matches) { card.style.removeProperty('display'); if (card.getAttribute('data-brief-counted') !== 'false') visible += 1; }
         else card.style.setProperty('display', 'none', 'important');
       });
       if (briefStatus) briefStatus.textContent = (briefYear ? briefYear + '年｜' : '') +
